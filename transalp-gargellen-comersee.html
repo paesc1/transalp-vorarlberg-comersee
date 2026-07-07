@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transalp Gargellen – Comer See | eMTB Routendokumentation</title>
+<style>
+  :root {
+    --ink: #1e2b26;
+    --paper: #f2efe6;
+    --stone: #8d9490;
+    --forest: #35533f;
+    --rust: #b5502e;
+    --sky: #4c7a8c;
+    --line: #c9c2ac;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", serif;
+    line-height: 1.55;
+  }
+
+  .utility {
+    font-family: "JetBrains Mono", "SF Mono", Consolas, monospace;
+  }
+
+  header.hero {
+    background: var(--forest);
+    color: var(--paper);
+    padding: 4rem 1.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(242,239,230,0.05) 0px, rgba(242,239,230,0.05) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(90deg, rgba(242,239,230,0.05) 0px, rgba(242,239,230,0.05) 1px, transparent 1px, transparent 28px);
+    pointer-events: none;
+  }
+
+  .hero-inner { max-width: 880px; margin: 0 auto; position: relative; }
+
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #cddccf;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: #d7e2d5;
+    max-width: 60ch;
+    margin: 0.5rem 0 2rem;
+  }
+
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(242,239,230,0.25);
+    padding-top: 1.5rem;
+  }
+
+  .stat { min-width: 110px; }
+  .stat .num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.6rem;
+    color: #f0c14b;
+  }
+  .stat .lbl {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #b9c9b8;
+  }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  .day {
+    border-left: 3px solid var(--forest);
+    padding: 0 0 0 1.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .day::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -1.05rem;
+    top: -0.1rem;
+    background: var(--paper);
+    border: 3px solid var(--forest);
+    color: var(--forest);
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .day h2 {
+    margin: 0 0 0.2rem;
+    font-size: 1.5rem;
+    color: var(--forest);
+  }
+
+  .day .route-line {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.92rem;
+    color: var(--sky);
+    margin-bottom: 0.8rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.8rem 0 1rem;
+  }
+
+  .tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    background: rgba(53,83,63,0.08);
+    color: var(--forest);
+    border: 1px solid rgba(53,83,63,0.25);
+  }
+
+  .tag.warn { background: rgba(181,80,46,0.1); color: var(--rust); border-color: rgba(181,80,46,0.3); }
+
+  .sources {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+  }
+  .sources a {
+    color: var(--sky);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--sky);
+  }
+  .sources a:hover { color: var(--rust); border-color: var(--rust); }
+
+  .photo-slot {
+    margin: 1rem 0;
+    border: 2px dashed var(--line);
+    border-radius: 6px;
+    padding: 1.2rem;
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    color: var(--stone);
+    background: rgba(255,255,255,0.4);
+  }
+
+  .fork {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.5rem 1.5rem 0.5rem;
+    margin: 2rem 0;
+  }
+
+  .fork > h3 {
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+    margin-top: 0;
+  }
+
+  .option {
+    border-left: 3px solid var(--sky);
+    padding-left: 1.2rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .option h4 {
+    margin: 0 0 0.3rem;
+    color: var(--sky);
+  }
+
+  .divider {
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--stone);
+    letter-spacing: 0.3em;
+    margin: 3rem 0;
+    font-size: 0.8rem;
+  }
+
+  .logistics {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+  .logistics h2 { color: #f0c14b; margin-top: 0; }
+  .logistics a { color: #9fd0e6; }
+
+  footer {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    font-size: 0.85rem;
+    color: var(--stone);
+  }
+
+  @media (max-width: 600px) {
+    .stat-row { gap: 1.2rem; }
+  }
+
+  /* --- Karte & Tabelle --- */
+  .map-section {
+    max-width: 880px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+  #routemap {
+    height: 460px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #dde3d8;
+  }
+  .map-note {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    color: var(--stone);
+    margin-top: 0.6rem;
+  }
+
+  table.stats {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0 3rem;
+    font-size: 0.88rem;
+  }
+  table.stats th, table.stats td {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+  table.stats th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--forest);
+  }
+  table.stats td.num { font-family: "JetBrains Mono", monospace; }
+  .badge-real {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-family: "JetBrains Mono", monospace;
+    background: rgba(53,83,63,0.12);
+    color: var(--forest);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    margin-left: 0.3rem;
+  }
+  .badge-est {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-family: "JetBrains Mono", monospace;
+    background: rgba(181,80,46,0.12);
+    color: var(--rust);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    margin-left: 0.3rem;
+  }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">eMTB Alpencross · Roadbook, Stand Juli 2026</div>
+    <h1>Gargellen → Comer See</h1>
+    <p class="subtitle">Von der Haustür im Montafon über Schlappiner Joch, Scalettapass und Chaschauna- oder Muretto Pass bis ans Südufer des Comer Sees.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">~4</div><div class="lbl">Etappen (Kern)</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">Länder</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Routen-Optionen</div></div>
+      <div class="stat"><div class="num">2600+</div><div class="lbl">m höchster Pass</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="map-section">
+  <h2 style="color:var(--forest); margin-bottom:0.3rem;">Übersichtskarte</h2>
+  <div id="routemap"></div>
+  <div class="map-note">
+    Marker/Linien = Näherungskoordinaten zur Orientierung, <strong>keine exakten Trail-Geometrien</strong>. Popup anklicken → Link zur Originaltour bzw. ÖV-Quelle.<br>
+    <span style="color:#35533f;">▬▬</span> Kernroute &nbsp; <span style="color:#4c7a8c;">▬▬</span> Option A (St. Moritz/Muretto) &nbsp; <span style="color:#b5502e;">▬▬</span> Option B (Livigno/Verva) &nbsp; <span style="color:#f0c14b;">▬▬</span> Ziel &nbsp; <span style="color:#7d5ba6;">┈┈</span> ÖV-Brücken/Backup
+  </div>
+
+  <h2 style="color:var(--forest); margin: 2.5rem 0 0.3rem;">Kennzahlen</h2>
+  <table class="stats">
+    <thead>
+      <tr><th>Abschnitt</th><th>Distanz</th><th>Hm ↑</th><th>Quelle</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Gargellen → Zuoz (Tag 1+2 gesamt, via Schlappiner Joch + Scalettapass)</td><td class="num">60,9 km</td><td class="num">2544 m</td><td><span class="badge-real">belegter Track</span></td></tr>
+      <tr><td>&nbsp;&nbsp;davon Gargellen → Davos (Tag 1)</td><td class="num">~30–35 km</td><td class="num">~1300–1500 m</td><td><span class="badge-est">Schätzung anteilig</span></td></tr>
+      <tr><td>&nbsp;&nbsp;davon Davos → Susauna/Zuoz (Tag 2)</td><td class="num">~28–30 km</td><td class="num">~1000–1200 m</td><td><span class="badge-est">Schätzung anteilig</span></td></tr>
+      <tr><td colspan="4" style="padding-top:1.2rem; font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; color:var(--sky);">Option A — via St. Moritz / Muretto</td></tr>
+      <tr><td>Zuoz → St. Moritz → Maloja</td><td class="num">~25–28 km</td><td class="num">~150 m</td><td><span class="badge-est">Schätzung, Talroute flach</span></td></tr>
+      <tr><td>Maloja → Passo del Muretto → Chiareggio</td><td class="num">~15–18 km</td><td class="num">~750 m</td><td><span class="badge-est">Schätzung aus Höhendifferenz</span></td></tr>
+      <tr><td>Chiareggio → Sondrio</td><td class="num">~25 km</td><td class="num">0 m (nur Abfahrt)</td><td><span class="badge-est">Schätzung Talstraße</span></td></tr>
+      <tr><td colspan="4" style="padding-top:1.2rem; font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; color:var(--sky);">Option B — via Livigno / Passo di Verva</td></tr>
+      <tr><td>S-chanf → Chaschauna-Pass → Livigno</td><td class="num">~25–30 km</td><td class="num">~1100 m</td><td><span class="badge-real">Anstieg belegt</span></td></tr>
+      <tr><td>Livigno → Foscagno → Arnoga → Val Viola → Passo di Verva → Eita → Grosio</td><td class="num">~45–50 km</td><td class="num">~1600 m</td><td><span class="badge-est">Schätzung aus Teiltracks</span></td></tr>
+      <tr><td colspan="4" style="padding-top:1.2rem; font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; color:var(--forest);">Gemeinsames Ende</td></tr>
+      <tr><td>Sondrio → Colico</td><td class="num">38 km</td><td class="num">0 m (Zug oder flacher Radweg)</td><td><span class="badge-real">Zugstrecke belegt</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<main>
+
+  <div class="day" data-num="1">
+    <h2>Gargellen → Davos</h2>
+    <div class="route-line">Gargellen (1423m) → Valzifental → Obere Valzifenzalp → Schlappiner Joch (2202m) → Schlappin → Klosters → Davos (~1560m)</div>
+    <div class="tags">
+      <span class="tag">~30–35 km</span>
+      <span class="tag">~1300–1500 Hm ↑</span>
+      <span class="tag warn">Schiebe-/Tragepassage ~1h</span>
+      <span class="tag">AT → CH</span>
+    </div>
+    <p>Bis zur Oberen Valzifenzalp auf Grobasphalt/Schotter gut fahrbar. Danach beginnt die eigentliche Schiebe-/Tragepassage zum Joch – rund 400 Hm, eine reichliche Stunde. Abfahrt Richtung Schlappin teils als Singletrail fahrbar, teils ebenfalls Schieben nötig. Ab Klosters auf ausgeschildertem Weg weiter nach Davos.</p>
+    <p><strong>Merke:</strong> Zwischen Gargellen und Schlappin gibt es keine Einkehr- oder Trinkwassermöglichkeit – in Gargellen auffüllen.</p>
+    <div class="photo-slot">[ Bildplatz: Blick vom Schlappiner Joch ]</div>
+    <div class="sources">
+      Quellen:
+      <a href="https://transalp.info/mtb/heckmair-a-la-albrecht/" target="_blank">transalp.info – Heckmair à la Albrecht</a> ·
+      <a href="https://www.komoot.com/de-de/highlight/126126" target="_blank">Komoot – Schlappiner Joch</a>
+    </div>
+  </div>
+
+  <div class="day" data-num="2">
+    <h2>Davos → Susauna</h2>
+    <div class="route-line">Davos (1560m) → Dischmatal → Dürrboden (2007m) → Scalettapass (2606m) → Alp Funtauna → Val Susauna → Susauna</div>
+    <div class="tags">
+      <span class="tag">~35–40 km</span>
+      <span class="tag">~1000 Hm ↑</span>
+      <span class="tag warn">Schiebepassage ~600 Hm</span>
+      <span class="tag">CH</span>
+    </div>
+    <p>Bis Dürrboden zügig auf gut fahrbarem Weg im Dischmatal. Ab Dürrboden Singletrail zum höchsten Punkt der Route (2606m) – fordert volle Konzentration, Schiebepassagen je nach Kondition auf ca. 4 km / 600 Hm. Abfahrt zunächst steinig, wird zunehmend flowig bis ins Val Susauna. Im Herbst besonders schön mit den goldenen Lärchen.</p>
+    <p><strong>Merke:</strong> Der Scalettapass kann bis weit in den Juni Schneefelder haben – Bedingungen vorab checken. Letzte Einkehr vor dem Pass ist Dürrboden.</p>
+    <div class="photo-slot">[ Bildplatz: Scalettapass / Val Susauna im Herbstlicht ]</div>
+    <div class="sources">
+      Quellen:
+      <a href="https://www.maps.engadin.ch/de/tour/mountainbikerouten/davos-scalettapass-s-chanf-zuoz/23436003/" target="_blank">Engadin St. Moritz – Davos–Scalettapass–S-chanf–Zuoz</a> ·
+      <a href="https://de.wikipedia.org/wiki/Scalettapass" target="_blank">Wikipedia – Scalettapass</a>
+    </div>
+  </div>
+
+  <div class="divider">◆ ◆ ◆  Weiche bei Susauna  ◆ ◆ ◆</div>
+
+  <div class="fork">
+    <h3>Zwei Optionen ab Susauna</h3>
+
+    <div class="option">
+      <h4>Option A — Direkt via St. Moritz → Muretto Pass (bevorzugt)</h4>
+      <div class="route-line">Susauna → S-chanf → Zuoz → St. Moritz → Silvaplana → Sils → Maloja → Lägh da Cavloc → Val Muretto → <strong>Passo del Muretto (2562m)</strong> → Chiareggio → Val Malenco → Sondrio</div>
+      <div class="tags">
+        <span class="tag">CH → IT</span>
+        <span class="tag warn">Geröllfeld Schweizer Seite ~600 Tm</span>
+        <span class="tag">Trail-Charakter</span>
+      </div>
+      <p>Ab St. Moritz zunächst flach durchs Oberengadin bis Maloja. Statt der Passstraße nach Chiavenna biegt man bei den letzten Kehren des Malojapasses ab zum Lägh da Cavloc und weiter ins Val Muretto. Der Aufstieg zum Pass ist auf Schweizer Seite steil und schotterig, teils mit unfahrbarem Geröllfeld. Die italienische Seite ist als breiter, bequemer Saumpfad ausgebaut – historische Handelsroute Bergell–Veltlin. Abfahrt nach Chiareggio, dann durchs Val Malenco nach Sondrio.</p>
+      <div class="photo-slot">[ Bildplatz: Muretto Pass, Blick auf Monte Disgrazia ]</div>
+      <div class="sources">
+        Quellen:
+        <a href="https://www.graubuenden.ch/en/tours/the-muretto-pass" target="_blank">Graubünden Tourism – The Muretto Pass</a> ·
+        <a href="https://www.bike-magazin.de/touren/schweiz/piz-berina-mtb-tour-rund-um-das-4000er-massiv-im-oberengadin/" target="_blank">BIKE Magazin – Piz Bernina Runde</a> ·
+        <a href="https://www.outdooractive.com/de/route/wanderung/engadin-st.-moritz/via-alpina-chiareggio-maloja/24501768/" target="_blank">Outdooractive – Via Alpina Chiareggio–Maloja</a>
+      </div>
+    </div>
+
+    <div class="option">
+      <h4>Option B — Abstecher über Livigno</h4>
+      <div class="route-line">Susauna → S-chanf → Chaschauna-Pass (2694m) → Val Federia → Livigno → Passo di Foscagno → Arnoga → Val Viola Bormina → Passo di Verva (2301m) → Eita → Val Grosina → Grosio → Sondrio</div>
+      <div class="tags">
+        <span class="tag">CH → IT (durchgehend IT ab Livigno)</span>
+        <span class="tag warn">2 zusätzliche Pässe</span>
+        <span class="tag">umgeht Bormio &amp; Schweiz-Umweg</span>
+      </div>
+      <p>Von S-chanf auf gut fahrbarer Piste (S0) zum Chaschauna-Pass, Grenze Schweiz/Italien. Flowtrail hinab nach Livigno. Von dort weiter über Foscagno und Arnoga ins Val Viola Bormina, dann zweiter Pass: Passo di Verva – bleibt komplett in Italien, kein Umweg über Bormio oder zurück in die Schweiz. Ab Eita führt ein neuer Weg ("Lagrosina") auch unasphaltiert bis Grosio.</p>
+      <div class="photo-slot">[ Bildplatz: Chaschauna-Pass Richtung Livigno ]</div>
+      <div class="sources">
+        Quellen:
+        <a href="https://freeride.today/chaschauna-pass-engadin-livigno-pontresina-mtb-loop/" target="_blank">Freeride.Today – Chaschauna Pass Loop</a> ·
+        <a href="https://www.montagnenostre.net/dalla-val-grosina-al-passo-di-verva-itinerario-mtb-ad-anello-tra-natura-e-storia/" target="_blank">Montagne Nostre – Passo di Verva</a> ·
+        <a href="https://www.valdidentroturismo.it/escursioni-estive/val-viola/" target="_blank">Valdidentro Turismo – Val Viola</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">◆ ◆ ◆  Beide Optionen treffen sich in Sondrio  ◆ ◆ ◆</div>
+
+  <div class="logistics">
+    <h2>Von Sondrio zum Comer See</h2>
+    <p>Ab Sondrio führt der durchgehende <strong>Sentiero Valtellina</strong> (Radweg entlang der Adda) bis nach Colico am Nordufer des Comer Sees – flach, autofrei, keine technischen Schwierigkeiten mehr.</p>
+    <p><strong>Alternative: Zug mit Rad.</strong> Die Trenord-Regionallinie <span class="utility">R13 Lecco–Colico–Sondrio</span> verbindet Sondrio und Colico direkt in ca. 45–55 Minuten, mehrmals täglich. Radmitnahme ist auf dieser Linie erlaubt; innerhalb der Lombardei-Tarifzone ist der Fahrradtransport kostenlos, für nicht zerlegte Räder ggf. Zuschlag je nach Zug. Vor Abreise Fahrplan/Radmitnahme-Hinweis für den konkreten Zug prüfen.</p>
+    <p class="sources">
+      Quellen:
+      <a href="https://www.trenord.it/linee-e-orari/circolazione/le-nostre-linee/lecco-colico-sondrio/?code=R13" target="_blank">Trenord – Linie Lecco–Colico–Sondrio (R13)</a> ·
+      <a href="https://www.trenord.it/biglietti/agevolazioni-e-supplementi/trasporto-biciclette/" target="_blank">Trenord – Fahrradmitnahme</a>
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <p>Stand: Juli 2026, zusammengestellt aus öffentlich zugänglichen Tourenbeschreibungen (siehe Quellenlinks je Etappe). Höhenmeter- und Distanzangaben sind Näherungswerte aus vergleichbaren Touren, keine exakten GPS-Vermessungen. Vor Abfahrt: Schneelage auf Scaletta-, Muretto- und Verva-Pass sowie Öffnungszeiten der Hütten/Rifugios prüfen.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+(function() {
+  var map = L.map('routemap', { scrollWheelZoom: false }).setView([46.55, 9.95], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    subdomains: 'abc',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap-Mitwirkende</a>'
+  }).addTo(map);
+
+  // Näherungskoordinaten zur Groborientierung -- NICHT für Navigation verwenden.
+  var core = [
+    { name: "Gargellen (Start)", ll: [46.9722, 9.9219], note: "Startpunkt, 1423 m", link: null },
+    { name: "Schlappiner Joch", ll: [46.9430, 9.8840], note: "2202 m, ~1h Schieben/Tragen", link: "https://www.komoot.com/de-de/highlight/126126" },
+    { name: "Davos (Ü1)", ll: [46.8027, 9.8360], note: "Übernachtung Tag 1, ~1560 m", link: null },
+    { name: "Scalettapass", ll: [46.7100, 9.8720], note: "2606 m, höchster Punkt Tag 2", link: "https://de.wikipedia.org/wiki/Scalettapass" },
+    { name: "Susauna / S-chanf", ll: [46.6060, 9.9820], note: "Weiche: Option A oder B", link: "https://www.maps.engadin.ch/de/tour/mountainbikerouten/davos-scalettapass-s-chanf-zuoz/23436003/" }
+  ];
+
+  var optionA = [
+    { name: "St. Moritz", ll: [46.4908, 9.8355], note: "Option A", link: null },
+    { name: "Maloja", ll: [46.4046, 9.6873], note: "Abzweig zum Muretto statt Passstraße", link: "https://www.outdooractive.com/de/route/wanderung/engadin-st.-moritz/via-alpina-chiareggio-maloja/24501768/" },
+    { name: "Passo del Muretto", ll: [46.3746, 9.6541], note: "2562 m, CH-Seite Geröll/Schiebe", link: "https://www.graubuenden.ch/en/tours/the-muretto-pass" },
+    { name: "Chiareggio (IT)", ll: [46.3399, 9.6499], note: "Ankunft Val Malenco", link: null },
+    { name: "Sondrio", ll: [46.1712, 9.8716], note: "Treffpunkt beider Optionen", link: null }
+  ];
+
+  var optionB = [
+    { name: "Chaschauna-Pass", ll: [46.5470, 10.0690], note: "2694 m, Grenze CH/IT", link: "https://freeride.today/chaschauna-pass-engadin-livigno-pontresina-mtb-loop/" },
+    { name: "Livigno", ll: [46.5386, 10.1358], note: "Option B", link: null },
+    { name: "Arnoga", ll: [46.4351, 10.2298], note: "Einstieg Val Viola", link: "https://www.valdidentroturismo.it/escursioni-estive/val-viola/" },
+    { name: "Passo di Verva", ll: [46.3480, 10.2680], note: "2301 m, bleibt in Italien", link: "https://www.montagnenostre.net/dalla-val-grosina-al-passo-di-verva-itinerario-mtb-ad-anello-tra-natura-e-storia/" },
+    { name: "Grosio", ll: [46.2989, 10.2431], note: "Anschluss Sentiero Valtellina", link: null },
+    { name: "Sondrio", ll: [46.1712, 9.8716], note: "Treffpunkt beider Optionen", link: null }
+  ];
+
+  var finish = [
+    { name: "Colico / Comer See", ll: [46.1345, 9.3660], note: "Ziel! Zug ab Sondrio ~45-55 Min.", link: "https://www.trenord.it/linee-e-orari/circolazione/le-nostre-linee/lecco-colico-sondrio/?code=R13" }
+  ];
+
+  function addMarker(pt, color) {
+    var m = L.circleMarker(pt.ll, { radius: 7, color: color, fillColor: color, fillOpacity: 0.85, weight: 2 }).addTo(map);
+    var html = "<strong>" + pt.name + "</strong><br>" + pt.note;
+    if (pt.link) html += "<br><a href='" + pt.link + "' target='_blank'>Quelle / Tour ansehen →</a>";
+    m.bindPopup(html);
+    return pt.ll;
+  }
+
+  var coreLine = core.map(function(p){ return addMarker(p, "#35533f"); });
+  L.polyline(coreLine, { color: "#35533f", weight: 3, dashArray: "6 4" }).addTo(map);
+
+  var aLine = [core[4].ll].concat(optionA.map(function(p){ return addMarker(p, "#4c7a8c"); }));
+  L.polyline(aLine, { color: "#4c7a8c", weight: 3, dashArray: "6 4" }).addTo(map);
+
+  var bLine = [core[4].ll].concat(optionB.map(function(p){ return addMarker(p, "#b5502e"); }));
+  L.polyline(bLine, { color: "#b5502e", weight: 3, dashArray: "6 4" }).addTo(map);
+
+  var finLine = [optionA[4].ll].concat(finish.map(function(p){ return addMarker(p, "#f0c14b"); }));
+  L.polyline(finLine, { color: "#f0c14b", weight: 3, dashArray: "6 4" }).addTo(map);
+
+  // --- ÖV-Brücken (öffentliche Verkehrsmittel als Backup/Abkürzung) ---
+  var pt = [
+    {
+      from: [46.8664, 9.8790], // Klosters
+      to:   [46.8027, 9.8360], // Davos
+      label: "Klosters ↔ Davos (RhB Regio)",
+      note: "Häufige Verbindung, Veloselbstverlad Standard. Backup bei Wetterproblemen am Schlappiner Joch.",
+      link: "https://www.rhb.ch/de/transport/bahn-bike/"
+    },
+    {
+      from: [46.8027, 9.8360], // Davos
+      to:   [46.7000, 10.1200], // Zernez (Vereina-Tunnel)
+      label: "Davos ↔ Zernez (Vereina-Tunnel, RhB Regio)",
+      note: "Wichtigstes Schlechtwetter-Backup: umgeht den Scalettapass komplett bei Schnee.",
+      link: "https://www.rhb.ch/de/transport/bahn-bike/"
+    },
+    {
+      from: [46.6013, 9.9683], // Zuoz/S-chanf
+      to:   [46.4908, 9.8355], // St. Moritz
+      label: "S-chanf/Zuoz ↔ St. Moritz (RhB Regio)",
+      note: "Flaches Inntal-Stück, falls Zeit sparen gewünscht.",
+      link: "https://www.rhb.ch/de/transport/bahn-bike/"
+    },
+    {
+      from: [46.4908, 9.8355], // St. Moritz
+      to:   [46.3336, 10.0410], // Poschiavo
+      label: "St. Moritz/Pontresina ↔ Poschiavo/Tirano (Berninalinie, NUR Regio, nicht Bernina Express!)",
+      note: "Flexibler Wechsel zwischen den Optionen möglich. Bernina Express selbst nimmt KEINE Bikes mit.",
+      link: "https://www.rhb.ch/de/panoramafahrten/bernina-express/"
+    },
+    {
+      from: [46.1712, 9.8716], // Sondrio
+      to:   [46.1345, 9.3660], // Colico
+      label: "Sondrio ↔ Colico (Trenord R13)",
+      note: "Zielabschnitt: ca. 45–55 Min., Radmitnahme erlaubt.",
+      link: "https://www.trenord.it/linee-e-orari/circolazione/le-nostre-linee/lecco-colico-sondrio/?code=R13"
+    }
+  ];
+
+  pt.forEach(function(seg) {
+    var line = L.polyline([seg.from, seg.to], {
+      color: "#7d5ba6", weight: 3, dashArray: "2 8", opacity: 0.85
+    }).addTo(map);
+    var html = "<strong>🚆 " + seg.label + "</strong><br>" + seg.note +
+               "<br><a href='" + seg.link + "' target='_blank'>Quelle ansehen →</a>";
+    line.bindPopup(html);
+  });
+
+  var allPts = coreLine.concat(aLine).concat(bLine);
+  map.fitBounds(allPts, { padding: [20, 20] });
+})();
+</script>
+</body>
+</html>
