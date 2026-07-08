@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpencross Gargellen – Comer See | Routenübersicht</title>
+<style>
+  :root {
+    --ink: #1e2b26;
+    --paper: #f2efe6;
+    --stone: #8d9490;
+    --forest: #35533f;
+    --rust: #b5502e;
+    --sky: #4c7a8c;
+    --line: #c9c2ac;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", serif;
+    line-height: 1.55;
+  }
+
+  .utility { font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; }
+
+  header.hero {
+    background: var(--forest);
+    color: var(--paper);
+    padding: 4.5rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(242,239,230,0.05) 0px, rgba(242,239,230,0.05) 1px, transparent 1px, transparent 28px),
+      repeating-linear-gradient(90deg, rgba(242,239,230,0.05) 0px, rgba(242,239,230,0.05) 1px, transparent 1px, transparent 28px);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: #cddccf;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #d7e2d5;
+    max-width: 62ch;
+    margin: 0.5rem 0 0;
+  }
+
+  .purpose-note {
+    font-size: 0.9rem;
+    color: #cddccf;
+    max-width: 62ch;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(242,239,230,0.2);
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 6rem;
+  }
+
+  .section-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+  }
+
+  .variant-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .variant-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 2rem;
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .variant-card.active:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,43,38,0.12);
+    border-color: var(--forest);
+  }
+  .variant-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 5px;
+  }
+  .variant-card.v1::before { background: var(--forest); }
+  .variant-card.v2::before { background: var(--stone); }
+
+  .variant-badge {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    margin-bottom: 0.8rem;
+  }
+  .variant-badge.ready { background: rgba(53,83,63,0.1); color: var(--forest); }
+  .variant-badge.soon { background: rgba(141,148,144,0.15); color: var(--stone); }
+
+  .variant-card h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.5rem;
+    color: var(--forest);
+  }
+  .variant-card.v2 h2 { color: var(--stone); }
+
+  .variant-passes {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    color: var(--sky);
+    margin-bottom: 1rem;
+  }
+
+  .variant-desc {
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+    max-width: 60ch;
+  }
+  .variant-card.v2 .variant-desc { color: var(--stone); }
+
+  .variant-stats {
+    display: flex;
+    gap: 1.8rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .variant-stats .stat-num {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--ink);
+    display: block;
+  }
+  .variant-card.v2 .variant-stats .stat-num { color: var(--stone); }
+  .variant-stats .stat-lbl {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--stone);
+  }
+
+  .variant-cta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    color: var(--forest);
+    font-weight: 600;
+  }
+  .variant-card.active:hover .variant-cta { color: var(--rust); }
+
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    font-size: 0.85rem;
+    color: var(--stone);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">eMTB Alpencross · Zeitfenster 29. Aug – 4. Sep 2026 · Stand Juli 2026</div>
+    <h1>Gargellen → Comer See</h1>
+    <p class="subtitle">Eine eMTB-Transalp von der Haustür im Montafon bis ans Nordufer des Comer Sees – Ziel: Camping Green Village, Piona bei Colico. Mehrere Routenvarianten in Planung.</p>
+    <p class="purpose-note">
+      📍 Diese Seite dient aktuell der Routenplanung.<br><br>
+      🏠 <strong>Übernachtungsorte sind noch nicht 100% fix</strong>, und kleine Routenänderungen (z.B. Trail-Abkürzungen) können gerne noch besprochen werden.<br><br>
+      📅 <strong>Zeitfenster, kein Fixtermin:</strong> Die Tour selbst dauert nur ca. 4 Tage — irgendwo zwischen 29.8. und 4.9. lässt sich das flexibel einbauen. Am 4.9. bin ich zurück in Bludenz, danach geht's mit Anna &amp; Frida per Auto weiter zum Camping für eine gemeinsame Urlaubswoche.
+    </p>
+  </div>
+</header>
+
+<main>
+  <div class="section-label">Routenvarianten</div>
+  <div class="variant-grid">
+
+    <a href="via-quattro-passi.html" class="variant-card v1 active">
+      <span class="variant-badge ready">✓ Ausgearbeitet</span>
+      <h2>Via Quattro Passi</h2>
+      <div class="variant-passes">Schlappiner Joch · Scalettapass · Chaschauna-Pass · Passo di Viola</div>
+      <p class="variant-desc">Die sportliche Hauptroute: Gargellen → Davos → Zuoz → Livigno → San Carlo → Tirano, über vier alpine Pässe und drei Länder. Mit echten GPX-Tracks, Kennzahlen, Highlights, Sagen und ÖV-Bailout-Optionen.</p>
+      <div class="variant-stats">
+        <div><span class="stat-num">163</span><span class="stat-lbl">km Gesamtstrecke</span></div>
+        <div><span class="stat-num">6.982</span><span class="stat-lbl">Hm ↑ gesamt</span></div>
+        <div><span class="stat-num">4</span><span class="stat-lbl">Pässe</span></div>
+        <div><span class="stat-num">4</span><span class="stat-lbl">Etappen</span></div>
+      </div>
+      <div class="variant-cta">Route ansehen →</div>
+    </a>
+
+    <div class="variant-card v2">
+      <span class="variant-badge soon">🕓 In Planung</span>
+      <h2>Variante 2 — die gemütliche Linie</h2>
+      <div class="variant-passes">z.B. Julierpass · Berninapass · Ofenpass · Flüelapass (Ideen, noch offen)</div>
+      <p class="variant-desc">Eine entspanntere Alternative ohne Schiebe-/Tragepassagen und ohne schwere Trails – gut ausgebaute Passstraßen statt technischer Trail-Pässe. Schlüsselstellen werden gezielt über ÖV-Brücken umgangen, trotzdem mit eigenen Highlights und Geschichten unterwegs.</p>
+      <div class="variant-stats">
+        <div><span class="stat-num">?</span><span class="stat-lbl">km Gesamtstrecke</span></div>
+        <div><span class="stat-num">?</span><span class="stat-lbl">Hm ↑ gesamt</span></div>
+        <div><span class="stat-num">?</span><span class="stat-lbl">Pässe</span></div>
+        <div><span class="stat-num">?</span><span class="stat-lbl">Etappen</span></div>
+      </div>
+      <div class="variant-cta" style="color:var(--stone);">Folgt in Kürze</div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>Zusammengestellt aus öffentlich zugänglichen Tourenbeschreibungen und echten GPX/GeoJSON-Tracks (Trailforks). Details, Quellen und Karten jeweils auf den einzelnen Routenseiten.</p>
+  <p style="margin-top:1rem; font-family:'JetBrains Mono',monospace; font-size:0.78rem;">© 2026 Pascal Berchtold. Alle Rechte vorbehalten. · <a href="mailto:pascal.berchtold@outlook.com" style="color:var(--stone);">pascal.berchtold@outlook.com</a></p>
+</footer>
+
+</body>
+</html>
